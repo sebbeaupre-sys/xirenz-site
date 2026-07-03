@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XirenZ Project Overview</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+      background: #02030a;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #f6f8ff;
+      font-family: "Rajdhani", "Orbitron", "Bank Gothic", "Eurostile", "Arial Narrow", Arial, sans-serif;
+      background: url("Stage Club-Noir.png") center / cover no-repeat fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(8, 10, 24, 0.18), rgba(0, 0, 0, 0.72) 72%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.62));
+      pointer-events: none;
+    }
+
+    .project-page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: clamp(28px, 5vw, 72px);
+      text-align: center;
+    }
+
+    .home-logo {
+      position: fixed;
+      top: clamp(12px, 1.8vw, 28px);
+      right: clamp(12px, 1.8vw, 28px);
+      z-index: 10;
+      display: block;
+      width: clamp(44px, 4.8vw, 78px);
+      aspect-ratio: 1160 / 875;
+      filter: drop-shadow(0 0 10px rgba(80, 170, 255, 0.35));
+      overflow: hidden;
+      transition: filter 180ms ease;
+    }
+
+    .home-logo:hover,
+    .home-logo:focus-visible {
+      filter:
+        drop-shadow(0 0 10px rgba(190, 80, 255, 0.42))
+        drop-shadow(0 0 22px rgba(145, 55, 255, 0.26));
+    }
+
+    .home-logo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .project-copy {
+      width: min(920px, 100%);
+      text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.55),
+        0 0 26px rgba(130, 70, 255, 0.52),
+        0 0 42px rgba(29, 116, 255, 0.4);
+    }
+
+    h1 {
+      margin: 0 0 clamp(18px, 3vw, 34px);
+      font-size: clamp(34px, 5.2vw, 76px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0 auto 1em;
+      max-width: 760px;
+      font-size: clamp(16px, 1.55vw, 23px);
+      font-weight: 700;
+      line-height: 1.36;
+      letter-spacing: 0;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      .home-logo {
+        top: max(10px, env(safe-area-inset-top));
+        right: max(10px, env(safe-area-inset-right));
+        width: clamp(50px, 16vw, 68px);
+      }
+
+      .project-page {
+        align-items: flex-start;
+        padding: 88px 20px 42px;
+      }
+
+      .project-copy {
+        text-shadow:
+          0 0 8px rgba(255, 255, 255, 0.42),
+          0 0 18px rgba(130, 70, 255, 0.36);
+      }
+
+      h1 {
+        font-size: clamp(28px, 8.8vw, 40px);
+        line-height: 1;
+      }
+
+      p {
+        max-width: 36rem;
+        font-size: 15.5px;
+        line-height: 1.42;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="home-logo" href="index.html" aria-label="Retour à la page d'accueil">
+    <img src="logo-undergroud-symbol-opaque.png" alt="XirenZ">
+  </a>
+
+  <main class="project-page">
+    <article class="project-copy" aria-labelledby="project-title">
+      <h1 id="project-title">XirenZ Project Overview</h1>
+      <p>XirenZ is a sci-fi music and visual project created by one person, using mainly artificial intelligence tools.</p>
+      <p>It is not a traditional band. It is a fictional universe brought to life through music, images, lyrics, characters, and worldbuilding.</p>
+      <p>At the center of the project are four women &mdash; Astra, Sapphire, Kym, and Mia &mdash; the faces of XirenZ. They exist in X-Topia, a futuristic cyberpunk city-state on the planet Beta-Esperanza, where neon lights, power, sensuality, rebellion, and stage energy collide.</p>
+      <p>Musically and visually, XirenZ blends pop, rock, industrial metal, electronic music, K-pop influences, dark glamour, sci-fi mythology, and cyberpunk aesthetics. Every song is designed as a gateway into this world &mdash; a fragment of its culture, its rituals, its chaos, and its dreams.</p>
+      <p>The first album, We Are X-Topia, is the opening statement of the project: bold, theatrical, emotional, and unapologetically artificial in the best possible way.</p>
+      <p>XirenZ is a one-person experiment in modern creation &mdash; proof that with a strong vision, imagination, and AI as a creative workshop, a complete music and visual universe can be built from the ground up.</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: #000;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      color: #f7f8ff;
+      font-family: "Rajdhani", "Orbitron", "Bank Gothic", "Eurostile", "Arial Narrow", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(94, 34, 190, 0.13), transparent 34%),
+        radial-gradient(circle at 50% 48%, rgba(0, 106, 255, 0.08), transparent 42%);
+      pointer-events: none;
+    }
+
+    .nav-symbol {
+      position: fixed;
+      top: clamp(12px, 1.8vw, 28px);
+      right: clamp(12px, 1.8vw, 28px);
+      z-index: 10;
+      display: block;
+      width: clamp(44px, 4.8vw, 78px);
+      aspect-ratio: 1160 / 875;
+      opacity: 0.84;
+      filter:
+        drop-shadow(0 0 8px rgba(80, 170, 255, 0.26))
+        drop-shadow(0 0 14px rgba(156, 62, 255, 0.18));
+      overflow: hidden;
+      transition: filter 180ms ease, opacity 180ms ease, transform 180ms ease;
+    }
+
+    .nav-symbol:hover,
+    .nav-symbol:focus-visible {
+      opacity: 1;
+      transform: translateY(-1px);
+      filter:
+        drop-shadow(0 0 10px rgba(190, 80, 255, 0.45))
+        drop-shadow(0 0 18px rgba(44, 128, 255, 0.34));
+      outline: none;
+    }
+
+    .nav-symbol img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .contact-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: clamp(52px, 7vw, 96px) clamp(18px, 5vw, 80px);
+      text-align: center;
+    }
+
+    .contact-card {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      width: min(88vw, 1160px);
+      aspect-ratio: 1672 / 941;
+      padding: clamp(58px, 7vw, 118px) clamp(52px, 8vw, 136px);
+    }
+
+    .contact-card::before {
+      content: "";
+      position: absolute;
+      inset: 10% 12%;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(8, 11, 26, 0.48), rgba(1, 2, 8, 0.68)),
+        radial-gradient(circle at 50% 50%, rgba(104, 44, 190, 0.11), transparent 62%);
+      border: 1px solid rgba(152, 185, 255, 0.14);
+      clip-path: polygon(5% 0, 95% 0, 100% 10%, 100% 90%, 95% 100%, 5% 100%, 0 90%, 0 10%);
+      box-shadow:
+        inset 0 0 20px rgba(96, 40, 190, 0.18),
+        inset 0 0 36px rgba(34, 108, 255, 0.09);
+    }
+
+    .contact-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0.96;
+      filter:
+        drop-shadow(0 0 10px rgba(178, 62, 255, 0.34))
+        drop-shadow(0 0 14px rgba(28, 120, 255, 0.24));
+      pointer-events: none;
+    }
+
+    .contact-copy {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      width: min(630px, 64%);
+      text-shadow:
+        0 0 4px rgba(255, 255, 255, 0.42),
+        0 0 12px rgba(141, 73, 255, 0.24);
+    }
+
+    h1 {
+      margin: 0;
+      color: #ffffff;
+      font-size: 2.35rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0;
+      color: rgba(238, 244, 255, 0.86);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .email {
+      display: inline-block;
+      color: #fff;
+      margin-top: 4px;
+      font-size: 1.78rem;
+      font-weight: 800;
+      line-height: 1.2;
+      text-decoration: none;
+      text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.48),
+        0 0 13px rgba(190, 80, 255, 0.34);
+      transition: color 170ms ease, filter 170ms ease, text-shadow 170ms ease;
+    }
+
+    .email:hover,
+    .email:focus-visible {
+      color: #f7e9ff;
+      filter:
+        brightness(1.12)
+        drop-shadow(0 0 10px rgba(190, 80, 255, 0.42));
+      text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.58),
+        0 0 18px rgba(199, 80, 255, 0.62),
+        0 0 28px rgba(150, 48, 255, 0.42),
+        0 0 22px rgba(34, 128, 255, 0.28);
+      outline: none;
+    }
+
+    @media (max-width: 700px) {
+      .nav-symbol {
+        top: max(10px, env(safe-area-inset-top));
+        right: max(10px, env(safe-area-inset-right));
+        width: clamp(50px, 16vw, 68px);
+      }
+
+      .contact-page {
+        padding: 82px 8px 34px;
+      }
+
+      .contact-card {
+        width: min(96vw, 520px);
+        min-height: 220px;
+        padding: 38px 28px;
+      }
+
+      .contact-copy {
+        width: min(82%, 360px);
+        gap: 10px;
+      }
+
+      h1 {
+        font-size: clamp(1rem, 4.2vw, 1.35rem);
+      }
+
+      p {
+        max-width: 28ch;
+        font-size: clamp(0.8rem, 3.15vw, 0.95rem);
+        line-height: 1.25;
+      }
+
+      .email {
+        margin-top: 2px;
+        font-size: clamp(0.98rem, 4vw, 1.16rem);
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 500px) {
+      .contact-page {
+        padding: 58px 18px 24px;
+      }
+
+      .contact-card {
+        width: min(76vw, 780px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="nav-symbol" href="index.html" aria-label="Retour au menu principal">
+    <img src="logo-undergroud-symbol-opaque.png" alt="XirenZ">
+  </a>
+
+  <main class="contact-page">
+    <section class="contact-card" aria-labelledby="contact-title">
+      <img class="contact-frame" src="cadre contact.png" alt="">
+      <div class="contact-copy">
+        <h1 id="contact-title">SEND US A SIGNAL</h1>
+        <p>For inquiries, collaborations, press, or licensing.</p>
+        <a class="email" href="mailto:contact@xirenz.com">contact@xirenz.com</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

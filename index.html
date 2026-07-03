@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .background {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .logo {
+      position: absolute;
+      top: clamp(16px, 2.5vw, 42px);
+      left: clamp(18px, 2.25vw, 38px);
+      z-index: 1;
+      display: block;
+      width: 13.5vw;
+      height: auto;
+      transform: translateX(15px);
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 10px rgba(80, 170, 255, 0.35));
+      pointer-events: none;
+    }
+
+    .underground-logo {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      position: absolute;
+      top: clamp(16px, 2.5vw, 42px);
+      right: clamp(18px, 2.25vw, 38px);
+      z-index: 3;
+      display: block;
+      width: 6.75vw;
+      aspect-ratio: 1160 / 875;
+      transform: translateX(-50px);
+      filter: drop-shadow(0 0 12px rgba(150, 70, 255, 0.35));
+      overflow: hidden;
+      pointer-events: auto;
+      transition: filter 220ms ease;
+    }
+
+    .underground-logo:hover,
+    .underground-logo:focus-visible,
+    .stage.menu-open .underground-logo {
+      filter:
+        drop-shadow(0 0 10px rgba(190, 80, 255, 0.5))
+        drop-shadow(0 0 22px rgba(145, 55, 255, 0.34))
+        drop-shadow(0 0 36px rgba(105, 60, 255, 0.2));
+    }
+
+    .underground-logo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .underground-shine {
+      position: absolute;
+      inset: 0;
+      filter: grayscale(1) brightness(3.2) contrast(1.35);
+      mix-blend-mode: screen;
+      opacity: 0;
+      clip-path: polygon(150% 0, 174% 0, 126% 100%, 102% 100%);
+      animation: chrome-reflection 3s linear infinite;
+      will-change: clip-path, opacity;
+    }
+
+    @keyframes chrome-reflection {
+      0% {
+        opacity: 0;
+        clip-path: polygon(-2% 0, 22% 0, -26% 100%, -50% 100%);
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      55% {
+        opacity: 1;
+        clip-path: polygon(150% 0, 174% 0, 126% 100%, 102% 100%);
+      }
+
+      70%,
+      100% {
+        opacity: 0;
+        clip-path: polygon(150% 0, 174% 0, 126% 100%, 102% 100%);
+      }
+    }
+
+    .signal-menu {
+      --menu-width: clamp(200px, 11.5vw, 250px);
+      --frame-side-trim: 6px;
+      position: absolute;
+      top: calc(clamp(16px, 2.5vw, 42px) + 5.1vw + clamp(8px, 0.9vw, 14px) - 10px);
+      left: calc(100vw - clamp(18px, 2.25vw, 38px) - 50px - 3.375vw);
+      z-index: 2;
+      display: block;
+      width: var(--menu-width);
+      height: calc(var(--menu-width) * 1448 / 1086);
+      aspect-ratio: 1086 / 1448;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      filter:
+        drop-shadow(0 0 18px rgba(205, 76, 255, 0.42))
+        drop-shadow(0 0 30px rgba(43, 122, 255, 0.32));
+      isolation: isolate;
+      overflow: hidden;
+      opacity: 0;
+      transform: translate(-50%, -10px) scale(0.96);
+      transform-origin: top center;
+      pointer-events: none;
+      transition: opacity 190ms ease, transform 190ms ease;
+    }
+
+    .stage.menu-open .signal-menu {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    .signal-menu::before,
+    .signal-menu::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .signal-menu::before {
+      inset: 10.6% calc(13.5% + var(--frame-side-trim)) 8.4%;
+      z-index: 0;
+      background: rgba(2, 6, 18, 0.45);
+      clip-path: polygon(
+        5% 0,
+        95% 0,
+        100% 4%,
+        100% 96%,
+        95% 100%,
+        5% 100%,
+        0 96%,
+        0 4%
+      );
+      backdrop-filter: blur(2px) saturate(120%);
+    }
+
+    .signal-menu::after {
+      inset: 0 var(--frame-side-trim);
+      z-index: 1;
+      background: url("fenetre-menu-cadre.png") center / 100% 100% no-repeat;
+    }
+
+    .signal-menu a {
+      --link-y: 18.85%;
+      z-index: 2;
+      display: flex;
+      position: absolute;
+      top: var(--link-y);
+      left: var(--frame-side-trim);
+      right: var(--frame-side-trim);
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      height: auto;
+      padding: 0;
+      color: rgba(242, 247, 255, 0.96);
+      font-family: "Rajdhani", "Orbitron", "Bank Gothic", "Eurostile", "Arial Narrow", Arial, sans-serif;
+      font-size: clamp(12px, 0.825vw, 15px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      text-align: center;
+      white-space: nowrap;
+      transform: translateY(-50%);
+      text-shadow:
+        0 0 8px rgba(162, 191, 255, 0.82),
+        0 0 18px rgba(88, 67, 255, 0.52);
+      transition: color 160ms ease, background 160ms ease, text-shadow 160ms ease;
+    }
+
+    .signal-menu a:nth-child(1) {
+      --link-y: 18.85%;
+      font-size: clamp(13.2px, 0.9075vw, 16.5px);
+    }
+
+    .signal-menu a:nth-child(2) {
+      --link-y: 28.94%;
+    }
+
+    .signal-menu a:nth-child(3) {
+      --link-y: 39.23%;
+    }
+
+    .signal-menu a:nth-child(4) {
+      --link-y: 49.52%;
+    }
+
+    .signal-menu a:nth-child(5) {
+      --link-y: 59.81%;
+    }
+
+    .signal-menu a:nth-child(6) {
+      --link-y: 70.23%;
+    }
+
+    .signal-menu a:not(:first-child)::before {
+      content: none;
+    }
+
+    .signal-menu a:not(:first-child)::after {
+      content: none;
+    }
+
+    .signal-menu a:hover,
+    .signal-menu a:focus-visible {
+      background: linear-gradient(90deg, transparent, rgba(154, 67, 255, 0.15), rgba(27, 119, 255, 0.12), transparent);
+      color: #fff;
+      text-shadow:
+        0 0 9px rgba(255, 255, 255, 0.95),
+        0 0 18px rgba(204, 91, 255, 0.78),
+        0 0 28px rgba(35, 126, 255, 0.58);
+      outline: none;
+    }
+
+    .xtopia-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(114, 42, 255, 0.18), transparent 36%),
+        rgba(0, 0, 8, 0.74);
+      backdrop-filter: blur(8px);
+    }
+
+    .xtopia-modal[hidden] {
+      display: none;
+    }
+
+    .xtopia-dialog {
+      position: relative;
+      width: min(92vw, 520px);
+      padding: clamp(26px, 4vw, 42px);
+      text-align: center;
+      color: #f8fbff;
+      background:
+        linear-gradient(145deg, rgba(5, 7, 22, 0.96), rgba(12, 4, 28, 0.94)),
+        rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(106, 184, 255, 0.62);
+      box-shadow:
+        0 0 0 1px rgba(180, 76, 255, 0.32),
+        0 0 34px rgba(92, 38, 255, 0.36),
+        0 0 58px rgba(0, 124, 255, 0.18),
+        inset 0 0 24px rgba(96, 36, 255, 0.16);
+      clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+    }
+
+    .xtopia-dialog::before,
+    .xtopia-dialog::after {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      height: 1px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(197, 97, 255, 0.95), rgba(80, 174, 255, 0.9), transparent);
+      box-shadow: 0 0 14px rgba(142, 74, 255, 0.6);
+    }
+
+    .xtopia-dialog::before {
+      top: 14px;
+    }
+
+    .xtopia-dialog::after {
+      bottom: 14px;
+    }
+
+    .xtopia-title {
+      margin: 0 0 18px;
+      font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.42),
+        0 0 18px rgba(181, 74, 255, 0.38);
+    }
+
+    .xtopia-copy {
+      margin: 0 auto 26px;
+      max-width: 390px;
+      color: rgba(235, 242, 255, 0.88);
+      font-size: clamp(0.95rem, 1.35vw, 1.08rem);
+      font-weight: 700;
+      line-height: 1.5;
+      text-shadow: 0 0 10px rgba(60, 138, 255, 0.22);
+    }
+
+    .xtopia-question {
+      display: block;
+      margin-top: 18px;
+      color: #fff;
+      font-size: 1.05em;
+      font-weight: 900;
+    }
+
+    .xtopia-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .xtopia-action {
+      min-width: 148px;
+      padding: 12px 16px;
+      border: 1px solid rgba(118, 183, 255, 0.58);
+      color: #f8fbff;
+      background: rgba(3, 6, 22, 0.76);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        inset 0 0 16px rgba(40, 120, 255, 0.14),
+        0 0 12px rgba(40, 120, 255, 0.16);
+      transition: background 160ms ease, box-shadow 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    .xtopia-action:hover,
+    .xtopia-action:focus-visible {
+      border-color: rgba(214, 105, 255, 0.86);
+      background: rgba(46, 10, 84, 0.82);
+      box-shadow:
+        inset 0 0 18px rgba(166, 65, 255, 0.24),
+        0 0 18px rgba(166, 65, 255, 0.36),
+        0 0 30px rgba(32, 132, 255, 0.22);
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .xtopia-enter {
+      border-color: rgba(199, 88, 255, 0.82);
+      background: linear-gradient(90deg, rgba(83, 20, 160, 0.9), rgba(20, 83, 154, 0.85));
+    }
+
+    @media (max-width: 760px) {
+      html,
+      body {
+        height: 100%;
+      }
+
+      .stage,
+      .background {
+        width: 100%;
+        height: 100svh;
+        min-height: 100svh;
+      }
+
+      .background {
+        object-position: center top;
+      }
+
+      .logo {
+        top: max(14px, env(safe-area-inset-top));
+        left: 14px;
+        width: clamp(116px, 38vw, 156px);
+        transform: none;
+      }
+
+      .underground-logo {
+        top: max(14px, env(safe-area-inset-top));
+        right: max(14px, env(safe-area-inset-right));
+        width: clamp(62px, 18vw, 78px);
+        transform: none;
+      }
+
+      .signal-menu {
+        --menu-width: clamp(190px, 64vw, 245px);
+        top: calc(max(14px, env(safe-area-inset-top)) + clamp(62px, 18vw, 78px) + 8px);
+        right: max(8px, env(safe-area-inset-right));
+        left: auto;
+        transform: translate(0, -10px) scale(0.96);
+        transform-origin: top right;
+      }
+
+      .stage.menu-open .signal-menu {
+        transform: translate(0, 0) scale(1);
+      }
+
+      .signal-menu a {
+        font-size: clamp(12.5px, 3.4vw, 15px);
+      }
+
+      .signal-menu a:nth-child(1) {
+        font-size: clamp(13px, 3.6vw, 16px);
+      }
+
+      .xtopia-dialog {
+        width: min(92vw, 420px);
+        padding: 28px 22px;
+      }
+
+      .xtopia-actions {
+        gap: 10px;
+      }
+
+      .xtopia-action {
+        min-width: min(100%, 240px);
+      }
+    }
+
+    @media (max-width: 380px) {
+      .signal-menu {
+        --menu-width: clamp(178px, 68vw, 226px);
+        right: 4px;
+      }
+
+      .signal-menu a {
+        font-size: 12px;
+      }
+
+      .signal-menu a:nth-child(1) {
+        font-size: 12.8px;
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 500px) {
+      .logo {
+        width: clamp(106px, 18vw, 140px);
+      }
+
+      .underground-logo {
+        width: clamp(56px, 9vw, 68px);
+      }
+
+      .signal-menu {
+        --menu-width: clamp(166px, 28vw, 210px);
+        top: max(10px, env(safe-area-inset-top));
+        right: calc(max(10px, env(safe-area-inset-right)) + clamp(64px, 11vw, 88px));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <picture>
+      <source media="(max-width: 760px)" srcset="index%20phone.png">
+      <img class="background" src="image site web.png" alt="">
+    </picture>
+    <img class="logo" src="logo-1-lettering.png" alt="">
+    <button class="underground-logo" type="button" aria-expanded="false" aria-controls="signal-menu" aria-label="Open menu">
+      <img class="underground-base" src="logo-undergroud-symbol-opaque.png" alt="">
+      <img class="underground-shine" src="logo-undergroud-symbol-opaque.png" alt="">
+    </button>
+
+    <nav class="signal-menu" id="signal-menu" aria-label="Menu XirenZ">
+      <a href="choose-your-signal.html">Choose your signal</a>
+      <a href="Art%20%26%20Lyrics/mosaique.html">Arts &amp; Lyrics</a>
+      <a href="meet-xirenz.html">Meet XirenZ</a>
+      <a class="xtopia-link" href="https://www.xtopiauniverse.com/" target="_blank" rel="noopener noreferrer">Visit X-Topia</a>
+      <a href="project.html">The Project</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </main>
+
+  <div class="xtopia-modal" id="xtopia-modal" role="dialog" aria-modal="true" aria-labelledby="xtopia-title" aria-describedby="xtopia-copy" hidden>
+    <div class="xtopia-dialog">
+      <h2 class="xtopia-title" id="xtopia-title">You are crossing into X-Topia.</h2>
+      <p class="xtopia-copy" id="xtopia-copy">
+        This will open an external site connected to the XirenZ universe.
+        <span class="xtopia-question">Continue?</span>
+      </p>
+      <div class="xtopia-actions">
+        <button class="xtopia-action xtopia-stay" type="button">STAY HERE</button>
+        <button class="xtopia-action xtopia-enter" type="button">ENTER X-TOPIA</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stage = document.querySelector(".stage");
+    const menuButton = document.querySelector(".underground-logo");
+    const menu = document.querySelector(".signal-menu");
+    const xtopiaLink = document.querySelector(".xtopia-link");
+    const xtopiaModal = document.querySelector("#xtopia-modal");
+    const xtopiaStay = document.querySelector(".xtopia-stay");
+    const xtopiaEnter = document.querySelector(".xtopia-enter");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = stage.classList.toggle("menu-open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!stage.classList.contains("menu-open")) return;
+      if (menuButton.contains(event.target) || menu.contains(event.target)) return;
+
+      stage.classList.remove("menu-open");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+
+    menu.addEventListener("click", (event) => {
+      if (!event.target.closest("a")) return;
+
+      stage.classList.remove("menu-open");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+
+    xtopiaLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      xtopiaModal.hidden = false;
+      xtopiaEnter.focus();
+    });
+
+    xtopiaStay.addEventListener("click", () => {
+      xtopiaModal.hidden = true;
+      xtopiaLink.focus();
+    });
+
+    xtopiaEnter.addEventListener("click", () => {
+      window.open(xtopiaLink.href, "_blank", "noopener,noreferrer");
+      xtopiaModal.hidden = true;
+      xtopiaLink.focus();
+    });
+
+    xtopiaModal.addEventListener("click", (event) => {
+      if (!event.target.classList.contains("xtopia-modal")) return;
+
+      xtopiaModal.hidden = true;
+      xtopiaLink.focus();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+
+      if (!xtopiaModal.hidden) {
+        xtopiaModal.hidden = true;
+        xtopiaLink.focus();
+        return;
+      }
+
+      stage.classList.remove("menu-open");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+  </script>
+</body>
+</html>

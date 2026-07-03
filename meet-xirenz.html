@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meet XirenZ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: #03030a;
+    }
+
+    body {
+      color: #f6f8ff;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 0, rgba(176, 62, 255, 0.16), transparent 34%),
+        radial-gradient(circle at 18% 45%, rgba(0, 124, 255, 0.12), transparent 30%),
+        linear-gradient(180deg, #070610, #010106 55%, #03030a);
+    }
+
+    .home-logo {
+      position: fixed;
+      top: clamp(12px, 1.8vw, 28px);
+      right: clamp(12px, 1.8vw, 28px);
+      z-index: 10;
+      display: block;
+      width: clamp(44px, 4.8vw, 78px);
+      aspect-ratio: 1160 / 875;
+      filter: drop-shadow(0 0 10px rgba(80, 170, 255, 0.35));
+      overflow: hidden;
+      transition: filter 180ms ease;
+    }
+
+    .home-logo:hover,
+    .home-logo:focus-visible {
+      filter:
+        drop-shadow(0 0 10px rgba(190, 80, 255, 0.42))
+        drop-shadow(0 0 22px rgba(145, 55, 255, 0.26));
+    }
+
+    .home-logo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .character-page {
+      width: 100%;
+      min-height: 100vh;
+      scroll-snap-type: y mandatory;
+    }
+
+    .character-panel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: clamp(14px, 2.4vw, 42px);
+      scroll-snap-align: start;
+      isolation: isolate;
+    }
+
+    .character-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(120deg, transparent 0 30%, rgba(255, 255, 255, 0.035) 50%, transparent 70%),
+        radial-gradient(circle at 50% 50%, rgba(115, 62, 255, 0.13), transparent 42%);
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    .character-card {
+      display: block;
+      width: auto;
+      max-width: min(96vw, 1800px);
+      max-height: 92vh;
+      height: auto;
+      object-fit: contain;
+      filter:
+        drop-shadow(0 0 18px rgba(150, 72, 255, 0.26))
+        drop-shadow(0 0 38px rgba(27, 112, 255, 0.16));
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 760px) {
+      .home-logo {
+        top: max(10px, env(safe-area-inset-top));
+        right: max(10px, env(safe-area-inset-right));
+        width: clamp(50px, 16vw, 68px);
+      }
+
+      .character-page {
+        scroll-snap-type: none;
+      }
+
+      .character-panel {
+        min-height: auto;
+        padding: 0;
+        scroll-snap-align: none;
+      }
+
+      .character-card {
+        width: 100%;
+        max-width: none;
+        max-height: none;
+        filter: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="home-logo" href="index.html" aria-label="Retour a la page d'accueil">
+    <img src="logo-undergroud-symbol-opaque.png" alt="XirenZ">
+  </a>
+
+  <main class="character-page" aria-labelledby="page-title">
+    <h1 class="sr-only" id="page-title">Meet XirenZ</h1>
+
+    <section class="character-panel" aria-label="Astra">
+      <img class="character-card" src="Astra card.png" width="1672" height="941" alt="Astra">
+    </section>
+
+    <section class="character-panel" aria-label="Sapphire">
+      <img class="character-card" src="Sapphire card.png" width="1672" height="941" alt="Sapphire">
+    </section>
+
+    <section class="character-panel" aria-label="Twins">
+      <img class="character-card" src="Twins card.png" width="1672" height="941" alt="Twins">
+    </section>
+  </main>
+</body>
+</html>
